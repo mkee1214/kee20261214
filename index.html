@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>빵 추전</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 🍞 식빵 모양 로고 스타일 */
+    .bread-logo {
+      display: inline-block;
+      background-color: #f5deb3; /* 식빵 속살 색 */
+      color: #5d4037; /* 글자 색 (진한 갈색) */
+      padding: 20px 30px;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-align: center;
+      position: relative;
+      /* 식빵의 둥근 윗부분과 각진 아랫부분 표현 */
+      border-radius: 60px 60px 10px 10px; 
+      /* 식빵 테두리(껍질) 표현 */
+      border: 8px solid #8b4513; 
+      box-shadow: 0 10px 0 #5d4037; /* 입체감 있는 그림자 */
+      margin-bottom: 20px;
+    }
+
+    /* 사이드바 기본 스타일 */
+    .sidebar {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 200px;
+      height: 100%;
+      background: #f8f9fa;
+      padding: 20px;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(180px);
+    }
+
+    .sidebar:hover {
+      transform: translateX(0);
+    }
+
+    /* 빵 모양 메뉴 버튼 스타일 */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      padding: 0;
+      align-items: center;
+    }
+
+    .bread-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #f4d03f;
+      color: #5d4037 !important;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
+      border: 3px solid #d4ac0d;
+      box-shadow: 0 4px 0 #9c640c;
+      transition: all 0.2s ease;
+    }
+
+    .bread-btn:hover {
+      background-color: #f1c40f;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 0 #9c640c;
+    }
+
+    /* 표 스타일 */
+    .weekly-schedule {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    .weekly-schedule th, .weekly-schedule td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="text-align: center; padding: 20px;">
+        <div class="bread-logo">빵 추천</div>
+    </div>
+    
+    <nav>
+      <ul>
+        <li><a href="#" class="bread-btn">로제떡볶이</a></li>
+        <li><a href="#" class="bread-btn">에그타르트</a></li>
+        <li><a href="memo.html" class="bread-btn">소금빵</a></li>
+        <li><a href="Chatbot.html"></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="featured-post">
+      <div class="post-info">
+        <h2>점심 메뉴 추천해드림</h2>
+        <p>점심을 맛있게 먹으면 행복해집니다.</p>
+      </div>
+    </section>
+
+    <div class="slideWrap">
+        <div class="slideshow">
+            <img src="./myImg/img1.jpg" alt="Featured Post 1">
+            <img src="./myImg/img2.jpg" alt="Featured Post 2">
+            <img src="./myImg/img3.jpg" alt="Featured Post 3">
+        </div>
+    </div>
+
+    <table class="weekly-schedule">
+        <thead>
+          <tr>
+            <th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td onclick="showAlert('여행일정짜기')">여행일정짜기</td>
+            <td onclick="showAlert('필요물품구매')">필요물품구매</td>
+            <td onclick="showAlert('장보기')">장보기</td>
+            <td onclick="showAlert('보험가입')">보험가입</td>
+            <td onclick="showAlert('체크리스트')">체크리스트 확인</td>
+            <td onclick="showAlert('신나는')">신나는 여행</td>
+            <td onclick="showAlert('복귀')">복귀</td>
+          </tr>
+        </tbody>
+      </table>
+
+     <div class="post-form">
+        <h2>게시글 작성</h2>
+        <input type="text" id="post-title" placeholder="제목">
+        <textarea id="post-content" placeholder="내용"></textarea>
+        <button id="submit-btn">게시하기</button>
+      </div>
+  
+      <div id="post-container"></div>
+    <section class="blog-posts"></section>
+  </main>
+
+  <aside class="sidebar" id="sidebar">
+    <h2>Online Users</h2>
+    <ul id="online-users"></ul>
+  </aside>
+ 
+  <footer>
+    <p>&copy; 2023 여행 블로그. All rights reserved.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    function showAlert(msg) {
+        alert(msg + " 일정을 확인합니다.");
+    }
+  </script>
+  <script src="scripts.js"></script>
+</body>
+</html>
